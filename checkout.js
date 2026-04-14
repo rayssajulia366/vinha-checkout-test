@@ -364,13 +364,13 @@ function loadDemoItems() {
   if (state.items.length === 0) {
     state.items = [
       {
-        id: 'demo-1',
-        name: 'Dr. Loosen Wehlener Sonnenuhr Riesling Spätlese 2023, 75CL',
-        category: 'VINHO BRANCO',
-        meta: 'MOSEL, ALEMANHA',
+        id: 'test-1',
+        name: 'Produto de Teste',
+        category: 'TESTE MB WAY / MULTIBANCO',
+        meta: 'Ref. interna: TEST-EUR-001',
         image: '',
-        price: 30.79,
-        quantity: 3,
+        price: 1.00,
+        quantity: 1,
       },
     ];
   }
@@ -486,7 +486,10 @@ function getSubtotal() {
 
 function getShipping() {
   if (state.shippingMethod === 'express') return 8.99;
-  return getSubtotal() >= 70 ? 0 : 4.99;
+  const sub = getSubtotal();
+  // Se for o produto de teste de 1€, garantimos frete grátis para o total ser exactly 1€
+  if (sub === 1.00) return 0;
+  return sub >= 70 ? 0 : 4.99;
 }
 
 function getTotal() {
@@ -980,7 +983,7 @@ function setupMobileAccordion() {
 // ============================================================
 function init() {
   loadCartFromURL();
-  // loadDemoItems(); // Removido para não mostrar produtos de teste
+  loadDemoItems(); // Ativado para teste de 1€
   renderCart();
   updateTotals();
   applyMasks();
